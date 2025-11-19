@@ -6,7 +6,7 @@ use mysqli;
 
 class SaverFactory
 {
-    public static function createPublication(mysqli $db): PublicationSaver
+    public static function createPublicationSaver(mysqli $db): PublicationSaver
     {
         return new PublicationSaver($db);
     }

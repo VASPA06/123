@@ -33,7 +33,7 @@ class UserSaver implements UserSaverInterface
         }
         $user_id = $this->connect->insert_id;
         $stmtUserProfiles = $this->connect->prepare("INSERT INTO users_profiles (user_id, full_name) VALUES(?, ?)");
-        $stmtUserProfiles->bind_param("ii", $user_id, $fullName);
+        $stmtUserProfiles->bind_param("is", $user_id, $fullName);
         if($stmtUserProfiles->execute() === false) {
             $this->connect->rollback();
             return false;

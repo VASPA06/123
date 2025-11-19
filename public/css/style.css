@@ -1,0 +1,15 @@
+.form_registration {
+    text-align: center;
+    padding: 10px;
+    border: 2px solid #cccccc;
+    border-radius: 8px;
+    max-width: 450px;
+}
+.body_registration {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+.button {
+
+}

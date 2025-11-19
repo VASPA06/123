@@ -1,30 +1,15 @@
 <?php
-
 namespace lab6\model\books;
+
 use lab6\model\abstract\Publication;
+
 class Journal extends Publication
 {
-    protected string $publication_type;
-    protected array $genres;
-    protected string $age_category;
-    protected string $isbn;
-    function __construct($id, $title, $publication_year, $genres, $age_category, $isbn) {
+    // У журнала нет специфических полей в вашей БД, поэтому конструктор простой
+    public function __construct(?int $id, string $title, ?int $publication_year)
+    {
         parent::__construct($id, $title, $publication_year);
-        $this->publication_type = 'journal';
-        $this->genres = $genres;
-        $this->age_category = $age_category;
-        $this->isbn = $isbn;
     }
-    function getPublicationType() {
-        return $this->publication_type;
-    }
-    function getGenres() {
-        return $this->genres;
-    }
-    function getAgeCategory() {
-        return $this->age_category;
-    }
-    function getIsbn() {
-        return $this->isbn;
-    }
+
+    public function getType(): string { return 'journal'; }
 }
