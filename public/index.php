@@ -30,7 +30,6 @@ if (!empty($criteria)) {
     <meta charset="UTF-8">
     <title>Главная страница - Каталог</title>
     <style>
-        /* ВАШИ СТИЛИ ДЛЯ ВЕРХНЕЙ ПАНЕЛИ */
         .top-bar {
             background-color: lightgray;
             align-items: center;
@@ -60,8 +59,6 @@ if (!empty($criteria)) {
             font-family: Arial, Helvetica, sans-serif;
             font-weight: bold;
         }
-
-        /* Стили для остальной части страницы */
         body { font-family: Arial, sans-serif; margin: 0; }
         .main-content { padding: 20px; }
         .publication-item { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; border-radius: 5px; }

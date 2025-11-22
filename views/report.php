@@ -1,19 +1,13 @@
 <?php
 session_start();
-
-// --- ЗАЩИТА СТРАНИЦЫ ---
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'administrator') {
     header('Location: index.php');
     exit();
 }
-
-// --- ПОЛУЧЕНИЕ ДАННЫХ ДЛЯ ОТЧЕТА ---
 $db = new mysqli("localhost", "root", "123123", "library_database");
 if ($db->connect_error) {
     die("Ошибка подключения: " . $db->connect_error);
 }
-
-// SQL-запрос, который считает и общее количество, и количество выданных
 $sql = "SELECT
             b.book_type,
             COUNT(bi.id) AS total_count,
@@ -37,7 +31,7 @@ $total_issued = 0;
 
 if ($result) {
     while ($row = $result->fetch_assoc()) {
-        $reportData[] = $row; // Просто добавляем всю строку в массив
+        $reportData[] = $row;
         $total_all += $row['total_count'];
         $total_issued += $row['issued_count'];
     }

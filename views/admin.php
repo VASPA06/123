@@ -3,22 +3,13 @@ session_start();
 require_once '../autoload.php';
 
 use lab6\database\finders\FindersFactory;
-
-// --- ЗАЩИТА СТРАНИЦЫ ---
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'administrator') {
     header('Location: index.php');
     exit();
 }
-
-// --- ПОЛУЧЕНИЕ ДАННЫХ ---
 $db = new mysqli("localhost", "root", "123123", "library_database");
-if ($db->connect_error) {
-    die("Ошибка подключения: " . $db->connect_error);
-}
-
 $publicationFinder = FindersFactory::createPublicationFinder($db);
 $publications = $publicationFinder->findAll();
-
 $genresResult = $db->query("SELECT name FROM genres ORDER BY name");
 $allGenres = $genresResult->fetch_all(MYSQLI_ASSOC);
 $allGenres = array_column($allGenres, 'name');
@@ -28,7 +19,6 @@ $allGenres = array_column($allGenres, 'name');
 <head>
     <meta charset="UTF-8">
     <title>Админ-панель - Учет изданий</title>
-    <!-- <link rel="stylesheet" href="../public/css/style.css"> -->
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;

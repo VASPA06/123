@@ -1,22 +1,14 @@
 <?php
 session_start();
-// --- ИСПРАВЛЕННЫЙ БЛОК ---
 require_once __DIR__ . '/model/abstract/User.php';
 require_once __DIR__ . '/model/users/Reader.php';
 require_once __DIR__ . '/model/users/Librarian.php';
 require_once __DIR__ . '/model/users/Administrator.php';
 require_once __DIR__ . '/model/users/UserFactory.php';
-
-// Сначала "контракты" (интерфейсы)
 require_once __DIR__ . '/database/UserSaverInterface.php';
 require_once __DIR__ . '/database/finders/UserFinderInterface.php';
-
-// А уже потом классы, которые их реализуют
 require_once __DIR__ . '/database/UserSaver.php';
-// ВОТ НЕДОСТАЮЩАЯ СТРОКА:
 require_once __DIR__ . '/database/finders/UserFinder.php'; // <-- ДОБАВЛЕНО
-
-// И фабрики
 require_once __DIR__ . '/database/SaverFactory.php';
 require_once __DIR__ . '/database/finders/FindersFactory.php';
 use lab6\database\finders\FindersFactory;

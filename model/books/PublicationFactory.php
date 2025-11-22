@@ -19,8 +19,6 @@ class PublicationFactory
                 $isbn = $data['isbn'] ?? null;
                 $age_category = $data['age_category'] ?? null;
                 $genres = $data['genres'] ?? []; // Жанры уже приходят как массив из формы
-
-                // === ГЛАВНОЕ ИСПРАВЛЕНИЕ ===
                 $authors = $data['authors'] ?? ''; // Получаем авторов как строку
 
                 // Если строка не пустая, превращаем ее в массив, разделяя по запятым
