@@ -9,7 +9,7 @@ import ru.mspeech.app.core.network.KtorClient
 
 fun main() = application {
     val config = OidcPlatformConfig(
-        clientId = "mSpeech-desktop",
+        clientId = "mSpeech",
         redirectUri = "http://localhost:8080"
     )
 
