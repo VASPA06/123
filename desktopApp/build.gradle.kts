@@ -8,10 +8,9 @@ plugins {
 
 dependencies {
     implementation(project(":shared"))
-
+    implementation(libs.oidc.appsupport)
     implementation(compose.desktop.currentOs)
     implementation(libs.kotlinx.coroutinesSwing)
-
     implementation(libs.compose.uiToolingPreview)
 }
 
