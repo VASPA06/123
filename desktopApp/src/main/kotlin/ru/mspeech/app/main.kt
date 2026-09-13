@@ -2,9 +2,12 @@ package ru.mspeech.app
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
+import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.appsupport.JvmCodeAuthFlowFactory
 import ru.mspeech.app.core.auth.OidcPlatformConfig
 import ru.mspeech.app.core.network.KtorClient
+import ru.mspeech.app.features.auth.DesktopTokenStore
+import ru.mspeech.app.features.auth.data.AuthService
 
 
 fun main() = application {
@@ -15,10 +18,12 @@ fun main() = application {
 
     KtorClient.init(
         config = config,
-        flowFactory = JvmCodeAuthFlowFactory()
     )
 
+
+    @OptIn(ExperimentalOpenIdConnect::class)
+    val authService = AuthService(client = KtorClient, tokenStore = DesktopTokenStore(), flowFactory = JvmCodeAuthFlowFactory())
     Window(onCloseRequest = ::exitApplication) {
-        App()
+        App(authService =  authService)
     }
 }

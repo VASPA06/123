@@ -54,6 +54,8 @@ kotlin {
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.oidc.core)
             implementation(libs.oidc.appsupport)
+            implementation(libs.oidc.tokenstore)
+            implementation(libs.keyring)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
