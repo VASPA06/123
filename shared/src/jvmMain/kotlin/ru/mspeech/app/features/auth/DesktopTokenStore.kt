@@ -34,7 +34,7 @@ class DesktopTokenStore(
         if (System.getProperty("os.name").lowercase().contains("win")) {
             Crypt32Util.cryptProtectData(bytes)
         } else {
-            bytes
+            throw UnsupportedOperationException()
         }
     }.getOrDefault(bytes)
 
