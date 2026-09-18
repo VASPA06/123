@@ -18,6 +18,7 @@ ktor = "3.5.2"
 kotlinx-serialization = "1.11.0"
 oidc = "0.18.2"
 keyring = "1.0.4"
+kermit = "2.0.8"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
@@ -58,6 +59,9 @@ oidc-core = { module = "io.github.kalinjul.kotlin.multiplatform:oidc-core", vers
 oidc-appsupport = { module = "io.github.kalinjul.kotlin.multiplatform:oidc-appsupport", version.ref = "oidc" }
 oidc-tokenstore = { module = "io.github.kalinjul.kotlin.multiplatform:oidc-tokenstore", version.ref = "oidc" }
 keyring = { module = "com.github.javakeyring:java-keyring", version.ref = "keyring" }
+
+# Библиотека для логгера
+touchlab-kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

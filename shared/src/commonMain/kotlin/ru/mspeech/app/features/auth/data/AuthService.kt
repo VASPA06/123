@@ -1,5 +1,6 @@
 package ru.mspeech.app.features.auth.data
 
+import co.touchlab.kermit.Logger
 import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.flows.CodeAuthFlowFactory
 import org.publicvalue.multiplatform.oidc.tokenstore.TokenStore
@@ -12,14 +13,18 @@ class AuthService(
     val tokenStore : TokenStore,
     val flowFactory : CodeAuthFlowFactory,
 ) {
+    private val log = Logger.withTag("AuthService")
+
     suspend fun login(): Unit {
         val flow = flowFactory.createAuthFlow(client.openIdClient)
         val tokens: AccessTokenResponse = flow.getAccessToken()
         tokenStore.saveTokens(
-            accessToken = tokens.access_token ?: "",
+            accessToken = tokens.access_token,
             refreshToken = tokens.refresh_token,
             idToken = tokens.id_token
         )
+        log.d { "Successfully authenticated: { access_token ${tokens.access_token},\n" +
+                " refresh_token ${tokens.refresh_token}, \n id_token ${tokens.id_token}\n}" }
     }
 
     suspend fun logout() {
@@ -28,7 +33,7 @@ class AuthService(
             try {
                 client.openIdClient.endSession(idToken)
             } catch (e: Exception) {
-                println(e)
+                log.e("Could not end session", e)
             }
         }
         tokenStore.removeTokens()

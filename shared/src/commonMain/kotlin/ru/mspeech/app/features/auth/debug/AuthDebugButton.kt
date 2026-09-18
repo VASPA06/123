@@ -21,11 +21,7 @@ fun AuthDebugButton(isLogin : Boolean = true, authService: AuthService) {
             Button(
                 onClick = {
                     scope.launch {
-                        try {
-                            authService.login()
-                        } catch (e: Exception) {
-                            println("Login error: ${e.printStackTrace()}")
-                        }
+                       authService.login()
                     }
                 }
 
@@ -35,11 +31,7 @@ fun AuthDebugButton(isLogin : Boolean = true, authService: AuthService) {
             Button(
                 onClick = {
                     scope.launch {
-                        try {
-                            authService.logout()
-                        } catch (e: Exception) {
-                            println("Login error: ${e.printStackTrace()}")
-                        }
+                        authService.logout()
                     }
                 }
             ) {
