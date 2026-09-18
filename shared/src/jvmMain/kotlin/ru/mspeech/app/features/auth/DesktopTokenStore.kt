@@ -1,5 +1,6 @@
 package ru.mspeech.app.features.auth
 
+import com.github.javakeyring.Keyring
 import com.sun.jna.platform.win32.Crypt32Util
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,14 +15,14 @@ import java.io.File
 class DesktopTokenStore(
     val appName: String = "mSpeech",
 ) : TokenStore() {
-
+    private val os = System.getProperty("os.name").lowercase()
+    private val dataStorage : Keyring = Keyring.create()
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
     }
 
     private val tokenFile: File by lazy {
-        val os = System.getProperty("os.name").lowercase()
         val baseDir = when {
             os.contains("win") -> File(System.getenv("APPDATA") ?: System.getProperty("user.home"), appName)
             else -> File(System.getProperty("user.home"), ".config/$appName")
@@ -30,21 +31,66 @@ class DesktopTokenStore(
         File(baseDir, "tokens.bin")
     }
 
-    private fun encrypt(bytes: ByteArray): ByteArray = runCatching {
-        if (System.getProperty("os.name").lowercase().contains("win")) {
-            Crypt32Util.cryptProtectData(bytes)
-        } else {
-            throw UnsupportedOperationException()
-        }
-    }.getOrDefault(bytes)
+    private fun encrypt(bytes: ByteArray): ByteArray {
+        return  runCatching {
+            if (os.lowercase().contains("win")) {
+                Crypt32Util.cryptProtectData(bytes)
+            }
+            else if(os.contains("mac") || os.contains("nix") || os.contains("nux")) {
+                val jsonString = String(bytes, Charsets.UTF_8)
+                val jsonTokens = json.decodeFromString<AccessTokenResponse>(jsonString)
+                dataStorage.setPassword(
+                    "mSpeech",
+                    "access_token",
+                    jsonTokens.access_token
 
-    private fun decrypt(bytes: ByteArray): ByteArray = runCatching {
-        if (System.getProperty("os.name").lowercase().contains("win")) {
-            Crypt32Util.cryptUnprotectData(bytes)
-        } else {
-            bytes
-        }
-    }.getOrDefault(bytes)
+                )
+                dataStorage.setPassword(
+                    "mSpeech",
+                    "refresh_token",
+                    jsonTokens.refresh_token
+                )
+                dataStorage.setPassword(
+                    "mSpeech",
+                    "id_token",
+                    jsonTokens.id_token
+                )
+                ByteArray(0)
+            }
+            else {
+                throw UnsupportedOperationException("Unsupported OS")
+            }
+        }.getOrElse { throw IllegalArgumentException("Error encrypting token.: ${it.message}") }
+    }
+
+    private fun decrypt(bytes: ByteArray): ByteArray {
+         return runCatching {
+            if (os.lowercase().contains("win")) {
+                Crypt32Util.cryptUnprotectData(bytes)
+            } else if (os.contains("mac") || os.contains("nix") || os.contains("nux")) {
+                val accessToken : String = dataStorage.getPassword(
+                    "mSpeech",
+                    "access_token"
+                    )
+                val refreshToken : String = dataStorage.getPassword(
+                    "mSpeech",
+                    "refresh_token",
+                )
+                val idToken : String = dataStorage.getPassword(
+                    "mSpeech",
+                    "id_token",
+                )
+                val token : AccessTokenResponse = AccessTokenResponse(id_token = idToken,
+                    refresh_token = refreshToken, access_token = accessToken)
+                val bytesArray = json.encodeToString(AccessTokenResponse.serializer(),
+                    token).toByteArray(Charsets.UTF_8)
+                return bytesArray
+            } else {
+                throw UnsupportedOperationException("Unsupported OS")
+            }
+        }.getOrElse { throw IllegalArgumentException("Error during decryption token: ${it.message}") }
+    }
+
 
     private fun loadSavedTokens(): AccessTokenResponse? = runCatching {
         if (!tokenFile.exists() || tokenFile.length() == 0L) return null
