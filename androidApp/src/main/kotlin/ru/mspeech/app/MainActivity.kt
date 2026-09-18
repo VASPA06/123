@@ -14,7 +14,7 @@ import ru.mspeech.app.features.auth.data.AuthService
 class MainActivity : ComponentActivity() {
     val config : OidcPlatformConfig = OidcPlatformConfig(
         clientId = "mSpeech",
-        redirectUri = "ru.mspeech.app:/oauth")
+        redirectUri = "ru.mspeech.app://oauth")
 
     val flowFactory = AndroidCodeAuthFlowFactory()
     override fun onCreate(savedInstanceState: Bundle?) {
