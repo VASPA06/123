@@ -1,5 +1,6 @@
 package ru.mspeech.app.core.network
 
+import co.touchlab.kermit.Logger
 import io.ktor.client.*
 import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.OpenIdConnectClient
@@ -14,12 +15,15 @@ class AppContainer(
     val flowFactory: CodeAuthFlowFactory,
     val httpClient: HttpClient
 ) {
+    private val logger = Logger.withTag("AppContainer")
     @OptIn(ExperimentalOpenIdConnect::class)
     val authService: AuthService by lazy {
+        logger.d { "Created AuthService" }
         AuthService(
             client = openIdClient,
             flowFactory = flowFactory,
             tokenStore = tokenStore
         )
     }
+
 }

@@ -1,4 +1,4 @@
-package ru.mspeech.app.features.auth
+package ru.mspeech.app.features.auth.data
 
 import com.github.javakeyring.Keyring
 import com.sun.jna.platform.win32.Crypt32Util

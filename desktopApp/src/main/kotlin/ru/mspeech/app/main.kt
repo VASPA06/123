@@ -6,7 +6,7 @@ import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.appsupport.JvmCodeAuthFlowFactory
 import ru.mspeech.app.core.auth.OidcPlatformConfig
 import ru.mspeech.app.core.network.KtorClient
-import ru.mspeech.app.features.auth.DesktopTokenStore
+import ru.mspeech.app.features.auth.data.DesktopTokenStore
 import ru.mspeech.app.features.auth.data.AuthService
 
 
