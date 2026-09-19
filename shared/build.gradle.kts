@@ -57,7 +57,7 @@ kotlin {
             implementation(libs.oidc.tokenstore)
             implementation(libs.keyring)
             implementation(libs.touchlab.kermit)
-
+            implementation(libs.oidc.ktor)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

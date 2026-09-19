@@ -2,22 +2,38 @@ package ru.mspeech.app.core.network
 
 import io.ktor.client.*
 import io.ktor.client.engine.cio.*
+import io.ktor.client.plugins.auth.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
+import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.OpenIdConnectClient
-import ru.mspeech.app.core.auth.AuthClientCreator
+import org.publicvalue.multiplatform.oidc.ktor.oidcBearer
+import org.publicvalue.multiplatform.oidc.tokenstore.TokenRefreshHandler
+import org.publicvalue.multiplatform.oidc.tokenstore.TokenStore
 import ru.mspeech.app.core.auth.OidcPlatformConfig
 
+@OptIn(ExperimentalOpenIdConnect::class)
 object KtorClient {
-    lateinit var httpClient : HttpClient
-    lateinit var openIdClient: OpenIdConnectClient
-    fun init(config : OidcPlatformConfig) {
-        httpClient = HttpClient(CIO) {
+    fun init(
+        config: OidcPlatformConfig,
+        tokenStore: TokenStore,
+        refreshHandler: TokenRefreshHandler,
+        openIdClient: OpenIdConnectClient,
+
+    ): HttpClient {
+        return HttpClient(CIO) {
             install(ContentNegotiation) {
                 json()
             }
+            install(Auth) {
+                oidcBearer(
+                    tokenStore = tokenStore,
+                    refreshHandler = refreshHandler,
+                    client = openIdClient,
+                )
+            }
 
         }
-        openIdClient = AuthClientCreator().createAuthClient(config)
+
     }
 }
