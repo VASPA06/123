@@ -1,11 +1,15 @@
 package ru.mspeech.app.features.auth.data
 
 import co.touchlab.kermit.Logger
+import io.ktor.utils.io.*
+import kotlinx.io.IOException
 import org.publicvalue.multiplatform.oidc.ExperimentalOpenIdConnect
 import org.publicvalue.multiplatform.oidc.OpenIdConnectClient
 import org.publicvalue.multiplatform.oidc.flows.CodeAuthFlowFactory
 import org.publicvalue.multiplatform.oidc.tokenstore.TokenStore
 import org.publicvalue.multiplatform.oidc.types.remote.AccessTokenResponse
+import ru.mspeech.app.features.auth.domain.AuthResult
+import java.nio.channels.UnresolvedAddressException
 
 @OptIn(ExperimentalOpenIdConnect::class)
 class AuthService(
@@ -19,13 +23,30 @@ class AuthService(
     suspend fun login(): Unit {
         val flow = flowFactory.createAuthFlow(client)
         val tokens: AccessTokenResponse = flow.getAccessToken()
-        tokenStore.saveTokens(
-            accessToken = tokens.access_token,
-            refreshToken = tokens.refresh_token,
-            idToken = tokens.id_token
-        )
-        log.d { "Successfully authenticated: { access_token: ${tokens.access_token.take(10)},\n" +
-                " refresh_token: ${tokens.refresh_token?.take(10)}, \n id_token: ${tokens.id_token?.take(10)}\n}" }
+        try {
+            tokenStore.saveTokens(
+                accessToken = tokens.access_token,
+                refreshToken = tokens.refresh_token,
+                idToken = tokens.id_token
+            )
+            log.d { "Successfully authenticated: \n { access_token: ${tokens.access_token.take(10)},\n" +
+                    " refresh_token: ${tokens.refresh_token?.take(10)}, \n id_token: ${tokens.id_token?.take(10)}\n}" }
+            AuthResult.Success
+
+        } catch (e: Exception) {
+            if (isUserCancelled(e)) {
+                AuthResult.Cancelled
+                log.e { "User cancelled: ${e.message}" }
+
+            }
+            else if (isNetworkError(e)) {
+                AuthResult.NetworkError
+                log.e { "Server exception: ${e.message}" }
+            }
+            else {
+                log.e { "Another exception: ${e.message}"  }
+            }
+        }
     }
 
     suspend fun logout() {
@@ -45,5 +66,12 @@ class AuthService(
             return true
         }
         return false
+    }
+    private fun isUserCancelled(e: Exception): Boolean {
+        return e is CancellationException
+    }
+
+    private fun isNetworkError(e: Exception): Boolean {
+        return e is IOException || e is UnresolvedAddressException
     }
 }
