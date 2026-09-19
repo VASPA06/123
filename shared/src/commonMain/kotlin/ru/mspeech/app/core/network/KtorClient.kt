@@ -10,12 +10,10 @@ import org.publicvalue.multiplatform.oidc.OpenIdConnectClient
 import org.publicvalue.multiplatform.oidc.ktor.oidcBearer
 import org.publicvalue.multiplatform.oidc.tokenstore.TokenRefreshHandler
 import org.publicvalue.multiplatform.oidc.tokenstore.TokenStore
-import ru.mspeech.app.core.auth.OidcPlatformConfig
 
 @OptIn(ExperimentalOpenIdConnect::class)
 object KtorClient {
     fun init(
-        config: OidcPlatformConfig,
         tokenStore: TokenStore,
         refreshHandler: TokenRefreshHandler,
         openIdClient: OpenIdConnectClient,
