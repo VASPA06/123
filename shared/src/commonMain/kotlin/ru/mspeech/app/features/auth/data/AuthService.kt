@@ -20,10 +20,10 @@ class AuthService(
 
     private val log = Logger.withTag("AuthService")
 
-    suspend fun login(): Unit {
-        val flow = flowFactory.createAuthFlow(client)
-        val tokens: AccessTokenResponse = flow.getAccessToken()
-        try {
+    suspend fun login(): AuthResult {
+        return try {
+            val flow = flowFactory.createAuthFlow(client)
+            val tokens: AccessTokenResponse = flow.getAccessToken()
             tokenStore.saveTokens(
                 accessToken = tokens.access_token,
                 refreshToken = tokens.refresh_token,
@@ -35,16 +35,17 @@ class AuthService(
 
         } catch (e: Exception) {
             if (isUserCancelled(e)) {
-                AuthResult.Cancelled
                 log.e { "User cancelled: ${e.message}" }
+                AuthResult.Cancelled
 
             }
             else if (isNetworkError(e)) {
-                AuthResult.NetworkError
                 log.e { "Server exception: ${e.message}" }
+                AuthResult.NetworkError
             }
             else {
                 log.e { "Another exception: ${e.message}"  }
+                AuthResult.NetworkError
             }
         }
     }
