@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import ru.mspeech.app.features.auth.data.AuthService
 import ru.mspeech.app.features.auth.domain.AuthResult
-import ru.mspeech.app.features.auth.ui.data.AuthState
+import ru.mspeech.app.features.auth.domain.AuthState
 
 class AuthViewModel(
     val authService : AuthService,

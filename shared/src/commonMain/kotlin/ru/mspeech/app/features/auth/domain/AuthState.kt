@@ -1,4 +1,4 @@
-package ru.mspeech.app.features.auth.ui.data
+package ru.mspeech.app.features.auth.domain
 
 sealed interface AuthState {
     data object Idle : AuthState
